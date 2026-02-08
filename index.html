@@ -1,0 +1,304 @@
+Ye lijiye! Maine links update kar diye hain.
+Ab:
+ * YouTube Button click karne par seedha aapka channel @Humaiix13 khulega.
+ * Download Process complete hone ke baad seedha aapki MediaFire file (Free+To+Win.apk) download hogi.
+Is code ko index.html mein save karke run karein:
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humaiix | Free to Win</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Space Grotesk', 'sans-serif'] },
+                    colors: {
+                        dark: '#050505',
+                        card: '#121212',
+                        primary: '#00dc82', // Green for 'Win' vibe
+                        accent: '#363457', 
+                        success: '#00dc82'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #000;
+            background-image: 
+                radial-gradient(at 100% 0%, hsla(156, 100%, 20%, 0.2) 0, transparent 50%), 
+                radial-gradient(at 0% 100%, hsla(250, 20%, 20%, 0.5) 0, transparent 50%);
+            background-attachment: fixed;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Card Glow Effect */
+        .app-card {
+            transition: all 0.4s ease;
+        }
+        .app-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(0, 220, 130, 0.2);
+            border-color: rgba(0, 220, 130, 0.5);
+        }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 300px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <audio id="snd-hover" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
+    <audio id="snd-click" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+    <audio id="snd-success" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3" preload="auto"></audio>
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fas fa-trophy text-primary text-xl"></i>
+                    <span class="text-xl font-bold tracking-tight">Humaiix</span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-gray-400 hover:text-primary transition-colors hover-sound">Home</a>
+                    <a href="#download" class="text-sm font-medium text-gray-400 hover:text-primary transition-colors hover-sound">Download</a>
+                    <a href="https://www.youtube.com/@Humaiix13" target="_blank" class="px-4 py-2 bg-[#FF0000] hover:bg-red-600 text-white rounded-lg text-sm font-bold transition-transform hover:scale-105 click-sound">
+                        <i class="fab fa-youtube mr-2"></i> Subscribe
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center gap-4">
+                     <button onclick="toggleMute()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
+                        <i id="mute-icon" class="fas fa-volume-up text-xs text-primary"></i>
+                    </button>
+                    <button onclick="toggleMenu()" class="text-white text-xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden glass border-t border-white/5">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#home" onclick="toggleMenu()" class="block text-gray-300 py-2">Home</a>
+                <a href="#download" onclick="toggleMenu()" class="block text-gray-300 py-2">Download App</a>
+                <a href="https://www.youtube.com/@Humaiix13" target="_blank" class="block text-red-500 font-bold py-2 hover:bg-white/5 rounded pl-2">
+                    <i class="fab fa-youtube mr-2"></i> Subscribe YT
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-40 pb-20 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-wide mb-6 animate-pulse-slow">
+                OFFICIAL RELEASE v1.0
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Unlock Your <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-600">Winning Potential</span>
+            </h1>
+            
+            <p class="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
+                The ultimate tool is finally here. "Free to Win" gives you the advantage you need. Secure, fast, and completely free.
+            </p>
+
+            <div class="flex justify-center gap-4 flex-wrap">
+                <a href="#download" class="px-8 py-4 bg-primary hover:bg-emerald-500 text-black font-bold rounded-xl shadow-lg shadow-primary/20 transition-all hover:scale-105 click-sound flex items-center gap-2">
+                    <i class="fas fa-download"></i> Get Started
+                </a>
+                <a href="https://www.youtube.com/@Humaiix13" target="_blank" class="px-8 py-4 bg-white/5 hover:bg-red-600/20 text-white font-bold rounded-xl border border-white/10 transition-all hover:scale-105 click-sound flex items-center gap-2">
+                    <i class="fab fa-youtube text-red-500"></i> Watch Tutorial
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="py-20 px-4">
+        <div class="max-w-md mx-auto">
+            
+            <div class="glass p-6 rounded-3xl app-card relative animate-float">
+                <div class="absolute -top-3 right-6 bg-gradient-to-r from-yellow-400 to-yellow-600 text-black text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                    PREMIUM
+                </div>
+
+                <div class="flex items-center gap-5 mb-6">
+                    <div class="w-20 h-20 bg-gradient-to-br from-gray-800 to-black rounded-2xl flex items-center justify-center border border-white/10 shadow-2xl">
+                        <i class="fas fa-crown text-4xl text-yellow-400"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Free to Win</h2>
+                        <p class="text-sm text-gray-400 mt-1">Version 2.4 • Size: 45MB</p>
+                        <div class="flex items-center gap-1 mt-2 text-xs text-primary">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="text-gray-500 ml-1">(5.0)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center gap-3 text-sm text-gray-300 bg-white/5 p-3 rounded-xl">
+                        <i class="fas fa-shield-alt text-green-400"></i>
+                        <span>Anti-Ban Protection</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm text-gray-300 bg-white/5 p-3 rounded-xl">
+                        <i class="fas fa-bolt text-yellow-400"></i>
+                        <span>No Lag / High FPS</span>
+                    </div>
+                </div>
+
+                <button onclick="triggerDownload()" class="w-full py-4 bg-gradient-to-r from-primary to-emerald-600 text-black font-bold rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all transform active:scale-95 click-sound">
+                    DOWNLOAD NOW
+                </button>
+                
+                <p class="text-center text-xs text-gray-600 mt-4">Safe & Secure via MediaFire</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-gray-600 text-sm border-t border-white/5 mt-auto">
+        <p>&copy; 2026 Humaiix. All rights reserved.</p>
+    </footer>
+
+    <div id="downloadModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="glass bg-[#0a0a0a] p-8 rounded-3xl max-w-sm w-[90%] text-center transform scale-90 transition-transform duration-300" id="modalContent">
+            
+            <div class="mb-6">
+                <div class="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center text-primary text-2xl animate-pulse">
+                    <i class="fas fa-cloud-download-alt"></i>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-2" id="modalTitle">Connecting...</h3>
+            <p class="text-sm text-gray-400 mb-6">Generating secure download link for Free to Win.</p>
+
+            <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden mb-6 relative">
+                <div class="h-full bg-primary absolute top-0 left-0" id="progressBar" style="width: 0%"></div>
+            </div>
+            
+            <a id="finalLink" href="https://www.mediafire.com/file/ir2d8hxzpsc0dew/Free+To+Win.apk/file" target="_blank" class="hidden w-full py-3 bg-primary hover:bg-emerald-400 text-black rounded-xl font-bold shadow-lg shadow-primary/20 transition-all transform hover:scale-105">
+                Download File
+            </a>
+            
+            <button onclick="closeModal()" class="mt-4 text-xs text-gray-500 hover:text-white">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Sounds ---
+        let isMuted = false;
+        const sounds = {
+            hover: document.getElementById('snd-hover'),
+            click: document.getElementById('snd-click'),
+            success: document.getElementById('snd-success')
+        };
+        
+        // Low volume settings
+        Object.values(sounds).forEach(s => s.volume = 0.2);
+
+        function playSound(type) {
+            if (!isMuted && sounds[type]) {
+                sounds[type].currentTime = 0;
+                sounds[type].play().catch(() => {});
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            document.getElementById('mute-icon').className = isMuted ? 'fas fa-volume-mute text-gray-500' : 'fas fa-volume-up text-primary';
+        }
+
+        // Attach Sounds
+        document.querySelectorAll('.click-sound').forEach(el => el.addEventListener('click', () => playSound('click')));
+        document.querySelectorAll('.hover-sound').forEach(el => el.addEventListener('mouseenter', () => playSound('hover')));
+
+        // --- UI Logic ---
+        function toggleMenu() {
+            document.getElementById('mobile-menu').classList.toggle('open');
+            playSound('click');
+        }
+
+        // --- Download Logic ---
+        let timer;
+        function triggerDownload() {
+            const modal = document.getElementById('downloadModal');
+            const content = document.getElementById('modalContent');
+            const bar = document.getElementById('progressBar');
+            const btn = document.getElementById('finalLink');
+            const title = document.getElementById('modalTitle');
+
+            // Reset
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            content.classList.remove('scale-90');
+            content.classList.add('scale-100');
+            btn.classList.add('hidden');
+            bar.style.width = '0%';
+            bar.style.transition = 'none';
+            title.innerText = "Processing...";
+            
+            // Animation Start
+            setTimeout(() => {
+                bar.style.transition = 'width 3s ease-in-out';
+                bar.style.width = '100%';
+            }, 100);
+
+            // Timer Completion
+            timer = setTimeout(() => {
+                title.innerText = "Download Ready";
+                btn.classList.remove('hidden');
+                playSound('success');
+            }, 3000);
+        }
+
+        function closeModal() {
+            document.getElementById('downloadModal').classList.add('pointer-events-none', 'opacity-0');
+            document.getElementById('modalContent').classList.add('scale-90');
+            clearTimeout(timer);
+        }
+    </script>
+</body>
+</html>
+
